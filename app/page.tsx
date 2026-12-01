@@ -1,22 +1,94 @@
 "use client"
 
-import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
 import { ProtectedEmail } from "@/components/protected-email"
 
-// Convert title to slug (kebab-case)
-function titleToSlug(title: string): string {
-  return title
-    .toLowerCase()
-    .replace(/[^\w\s-]/g, "")
-    .replace(/\s+/g, "-")
-    .replace(/-+/g, "-")
-    .trim()
-}
+const EXPERIENCE = [
+  {
+    year: "2025 — Now",
+    role: "Senior Software Engineer",
+    company: "Lloyds Banking Group",
+    description:
+      "Leading front-end architecture and delivery for regulated model-risk management platforms aligned with Bank of England PRA SS1/23 under bank-grade release controls, plus AI-assisted engineering demos to 400+ engineers.",
+    tech: ["TypeScript", "Next.js", "GCP", "Playwright", "AI Workflows"],
+  },
+  {
+    year: "2025 — Now",
+    role: "Founder & AI Product Engineer",
+    company: "Andesphere · Arketix",
+    links: [
+      { label: "Andy Partner", url: "https://andypartner.com" },
+      { label: "Acredix", url: "https://acredix.cl" },
+    ],
+    description:
+      "Built Andy Partner, a production multi-agent AI platform across web, WhatsApp, Instagram, live voice, CLI, and MCP (web & Google Play), and co-founded Acredix, a regulated contractor-accreditation platform with two-stage AI document review.",
+    tech: ["TypeScript", "Next.js", "Convex", "MCP / CLI", "AI SDK"],
+  },
+  {
+    year: "2022 — 2025",
+    role: "Software Engineer",
+    company: "Lloyds Banking Group",
+    description:
+      "Sole dedicated UI engineer across two model-risk and governance platforms. Led the React-to-Next.js and TypeScript migration, introduced Playwright E2E coverage, and contributed across Java/Python services and the GCP cloud migration.",
+    tech: ["Next.js", "TypeScript", "Java", "Python", "GCP"],
+  },
+  {
+    year: "2021 — 2023",
+    role: "Software Development Consultant",
+    company: "FDM Group",
+    description:
+      "Full-stack Java and React programme; placed at Lloyds Banking Group from January 2022 and converted to direct Lloyds employee in September 2023.",
+    tech: ["Java", "Spring", "React", "SQL", "TDD"],
+  },
+]
+
+const OPEN_SOURCE = [
+  {
+    name: "skills",
+    meta: "341 installs · skills.sh",
+    stack: "MIT · CLI / Agent Ops",
+    description:
+      "Installable agent workflows for Claude Code, Codex, and Cursor — versioned SEO workspace with 224 automated release checks, multi-provider review council, git-worktree and PR-shipping loops.",
+    url: "https://github.com/JorgeMenaDev/skills",
+  },
+  {
+    name: "chiefbot",
+    meta: "TypeScript · Copilot SDK",
+    stack: "MIT · Orchestration",
+    description:
+      "Chief-of-staff orchestrator running isolated coding-agent containers end-to-end from ticket to pull request.",
+    url: "https://github.com/JorgeMenaDev/chiefbot",
+  },
+  {
+    name: "greenlight",
+    meta: "TypeScript · Playwright · Effect",
+    stack: "MIT · AI E2E Testing",
+    description:
+      "AI-driven E2E web testing turning plain Gherkin scenarios into live browser sessions with per-step verdicts, screenshot evidence, and model-benchmark token metrics.",
+    url: "https://github.com/JorgeMenaDev/greenlight",
+  },
+  {
+    name: "lechuza & pudu",
+    meta: "Swift · Electron · macOS",
+    stack: "MIT · Signed & Notarized",
+    description:
+      "Shipped macOS desktop apps with automated CI releases: Lechuza for on-device Parakeet dictation and meeting transcripts, and Pudu, a lightweight Loom-style screen recorder.",
+    url: "https://github.com/JorgeMenaDev/lechuza",
+    secondaryUrl: "https://github.com/JorgeMenaDev/pudu",
+    secondaryLabel: "pudu",
+  },
+]
+
+const SOCIALS = [
+  { name: "GitHub", handle: "@JorgeMenaDev", url: "https://github.com/JorgeMenaDev" },
+  { name: "LinkedIn", handle: "jorgemenadev", url: "https://www.linkedin.com/in/jorgemenadev/" },
+  { name: "X (Twitter)", handle: "@JorgeMenaDev", url: "https://x.com/JorgeMenaDev" },
+  { name: "Andy Partner", handle: "andypartner.com", url: "https://andypartner.com" },
+]
 
 export default function Home() {
   const [isDark, setIsDark] = useState(true)
-  const [activeSection, setActiveSection] = useState("")
+  const [activeSection, setActiveSection] = useState("intro")
   const sectionsRef = useRef<(HTMLElement | null)[]>([])
 
   useEffect(() => {
@@ -33,7 +105,7 @@ export default function Home() {
           }
         })
       },
-      { threshold: 0.3, rootMargin: "0px 0px -20% 0px" },
+      { threshold: 0.2, rootMargin: "0px 0px -15% 0px" },
     )
 
     sectionsRef.current.forEach((section) => {
@@ -44,14 +116,14 @@ export default function Home() {
   }, [])
 
   const toggleTheme = () => {
-    setIsDark(!isDark)
+    setIsDark((prev) => !prev)
   }
 
   return (
     <div className="min-h-screen bg-background text-foreground relative">
       <nav className="fixed left-8 top-1/2 -translate-y-1/2 z-10 hidden lg:block">
         <div className="flex flex-col gap-4">
-          {["intro", "work", "thoughts", "connect"].map((section) => (
+          {["intro", "work", "open-source", "connect"].map((section) => (
             <button
               key={section}
               onClick={() => document.getElementById(section)?.scrollIntoView({ behavior: "smooth" })}
@@ -64,18 +136,18 @@ export default function Home() {
         </div>
       </nav>
 
-	      <main className="max-w-4xl mx-auto px-6 sm:px-8 lg:px-16">
-	        <header
-	          id="intro"
-	          ref={(el) => {
-	            sectionsRef.current[0] = el
-	          }}
-	          className="min-h-screen flex items-center opacity-0"
-	        >
+      <main className="max-w-4xl mx-auto px-6 sm:px-8 lg:px-16">
+        <header
+          id="intro"
+          ref={(el) => {
+            sectionsRef.current[0] = el
+          }}
+          className="min-h-screen flex items-center opacity-0"
+        >
           <div className="grid lg:grid-cols-5 gap-12 sm:gap-16 w-full">
             <div className="lg:col-span-3 space-y-6 sm:space-y-8">
               <div className="space-y-3 sm:space-y-2">
-                <div className="text-sm text-muted-foreground font-mono tracking-wider">PORTFOLIO / 2025</div>
+                <div className="text-sm text-muted-foreground font-mono tracking-wider">PORTFOLIO / 2026</div>
                 <h1 className="text-5xl sm:text-6xl lg:text-7xl font-light tracking-tight">
                   Jorge
                   <br />
@@ -83,19 +155,21 @@ export default function Home() {
                 </h1>
               </div>
 
-              <div className="space-y-6 max-w-md">
+              <div className="space-y-5 max-w-md">
                 <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed">
-                  Senior Software Engineer leveraging AI to build large-scale software at unprecedented speed. Specializing in
-                  <span className="text-foreground"> modern web technologies</span> and
-                  <span className="text-foreground"> AI-powered development workflows</span>.
+                  Senior Software Engineer shipping{" "}
+                  <span className="text-foreground">regulated banking platforms on GCP</span> by day, and production{" "}
+                  <span className="text-foreground">multi-agent AI products, CLIs, and MCP tooling</span> as a founder.
                 </p>
 
-                <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 text-sm text-muted-foreground">
-                  <div className="flex items-center gap-2">
-                    <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
-                    Available for work
-                  </div>
-                  <div>United Kingdom</div>
+                <p className="text-sm font-mono text-muted-foreground">
+                  CLI or MCP first, UI second.
+                </p>
+
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
+                  <div>London, UK</div>
+                  <span className="text-border">·</span>
+                  <div>Remote UK / Europe</div>
                 </div>
               </div>
             </div>
@@ -103,80 +177,60 @@ export default function Home() {
             <div className="lg:col-span-2 flex flex-col justify-end space-y-6 sm:space-y-8 mt-8 lg:mt-0">
               <div className="space-y-4">
                 <div className="text-sm text-muted-foreground font-mono">CURRENTLY</div>
-                <div className="space-y-2">
-                  <div className="text-foreground">Senior Software Engineer</div>
-                  <div className="text-muted-foreground">@ Lloyds Banking Group</div>
-                  <div className="text-xs text-muted-foreground">2025 — Present</div>
+                <div className="space-y-3">
+                  <div className="space-y-1">
+                    <div className="text-foreground">Senior Software Engineer</div>
+                    <div className="text-muted-foreground">@ Lloyds Banking Group</div>
+                    <div className="text-xs text-muted-foreground">Sep 2025 — Present</div>
+                  </div>
+                  <div className="space-y-1 pt-2 border-t border-border/50">
+                    <div className="text-foreground">Founder &amp; AI Product Engineer</div>
+                    <div className="text-muted-foreground">@ Andesphere · Arketix</div>
+                    <div className="text-xs text-muted-foreground">Mar 2025 — Present</div>
+                  </div>
                 </div>
               </div>
 
               <div className="space-y-4">
                 <div className="text-sm text-muted-foreground font-mono">FOCUS</div>
                 <div className="flex flex-wrap gap-2">
-                  {["AI", "Next.js", "Convex", "TypeScript", "Python", "Java"].map((skill) => (
-                    <span
-                      key={skill}
-                      className="px-3 py-1 text-xs border border-border rounded-full hover:border-muted-foreground/50 transition-colors duration-300"
-                    >
-                      {skill}
-                    </span>
-                  ))}
+                  {["TypeScript", "Next.js", "MCP / CLIs", "AI Agents", "Convex", "GCP", "Playwright", "Python"].map(
+                    (skill) => (
+                      <span
+                        key={skill}
+                        className="px-3 py-1 text-xs border border-border rounded-full hover:border-muted-foreground/50 transition-colors duration-300"
+                      >
+                        {skill}
+                      </span>
+                    ),
+                  )}
                 </div>
               </div>
             </div>
           </div>
         </header>
 
-	        <section
-	          id="work"
-	          ref={(el) => {
-	            sectionsRef.current[1] = el
-	          }}
-	          className="min-h-screen py-20 sm:py-32 opacity-0"
-	        >
+        <section
+          id="work"
+          ref={(el) => {
+            sectionsRef.current[1] = el
+          }}
+          className="min-h-screen py-20 sm:py-32 opacity-0"
+        >
           <div className="space-y-12 sm:space-y-16">
             <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
               <h2 className="text-3xl sm:text-4xl font-light">Selected Work</h2>
-              <div className="text-sm text-muted-foreground font-mono">2019 — 2025</div>
+              <div className="text-sm text-muted-foreground font-mono">2021 — 2026</div>
             </div>
 
             <div className="space-y-8 sm:space-y-12">
-              {[
-                {
-                  year: "2025",
-                  role: "Senior Software Engineer",
-                  company: "Lloyds Banking Group",
-                  description: "Leading engineering initiatives in banking technology and digital transformation.",
-                  tech: ["TypeScript", "Python", "Next.js", "AI"],
-                },
-                {
-                  year: "2025",
-                  role: "Founder / Indie Dev",
-                  company: "Andesphere",
-                  description: "Building AI automation studio to help developers ship large-scale software faster.",
-                  tech: ["AI", "Convex", "Next.js", "TypeScript"],
-                },
-                {
-                  year: "2022",
-                  role: "Software Engineer",
-                  company: "Lloyds Banking Group",
-                  description: "Developed risk and regulatory platforms for enterprise banking operations.",
-                  tech: ["Java", "Python", "TypeScript"],
-                },
-                {
-                  year: "2021",
-                  role: "Software Development Consultant",
-                  company: "FDM Group",
-                  description: "Delivered full-stack solutions for enterprise clients across financial services.",
-                  tech: ["JavaScript", "React", "Node.js"],
-                },
-              ].map((job, index) => (
+              {EXPERIENCE.map((job, index) => (
                 <div
                   key={index}
                   className="group grid lg:grid-cols-12 gap-4 sm:gap-8 py-6 sm:py-8 border-b border-border/50 hover:border-border transition-colors duration-500"
                 >
-                  <div className="lg:col-span-2">
-                    <div className="text-xl sm:text-2xl font-light text-muted-foreground group-hover:text-foreground transition-colors duration-500">
+                  <div className="lg:col-span-3">
+                    <div className="text-lg sm:text-xl font-light text-muted-foreground group-hover:text-foreground transition-colors duration-500 font-mono">
                       {job.year}
                     </div>
                   </div>
@@ -187,13 +241,28 @@ export default function Home() {
                       <div className="text-muted-foreground">{job.company}</div>
                     </div>
                     <p className="text-muted-foreground leading-relaxed max-w-lg">{job.description}</p>
+                    {job.links && (
+                      <div className="flex flex-wrap gap-4 pt-1">
+                        {job.links.map((item) => (
+                          <a
+                            key={item.url}
+                            href={item.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-sm text-foreground underline decoration-border underline-offset-4 hover:decoration-foreground transition-colors"
+                          >
+                            {item.label} ↗
+                          </a>
+                        ))}
+                      </div>
+                    )}
                   </div>
 
-                  <div className="lg:col-span-4 flex flex-wrap gap-2 lg:justify-end mt-2 lg:mt-0">
+                  <div className="lg:col-span-3 flex flex-wrap gap-2 lg:justify-end content-start mt-2 lg:mt-0">
                     {job.tech.map((tech) => (
                       <span
                         key={tech}
-                        className="px-2 py-1 text-xs text-muted-foreground rounded group-hover:border-muted-foreground/50 transition-colors duration-500"
+                        className="px-2 py-1 text-xs text-muted-foreground border border-border/50 rounded transition-colors duration-500"
                       >
                         {tech}
                       </span>
@@ -205,99 +274,95 @@ export default function Home() {
           </div>
         </section>
 
-	        <section
-	          id="thoughts"
-	          ref={(el) => {
-	            sectionsRef.current[2] = el
-	          }}
-	          className="min-h-screen py-20 sm:py-32 opacity-0"
-	        >
+        <section
+          id="open-source"
+          ref={(el) => {
+            sectionsRef.current[2] = el
+          }}
+          className="min-h-screen py-20 sm:py-32 opacity-0"
+        >
           <div className="space-y-12 sm:space-y-16">
-            <h2 className="text-3xl sm:text-4xl font-light">Recent Thoughts</h2>
+            <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+              <h2 className="text-3xl sm:text-4xl font-light">Selected Open Source</h2>
+              <a
+                href="https://github.com/JorgeMenaDev"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm text-muted-foreground font-mono hover:text-foreground transition-colors"
+              >
+                github.com/JorgeMenaDev ↗
+              </a>
+            </div>
 
             <div className="grid gap-6 sm:gap-8 lg:grid-cols-2">
-              {[
-                {
-                  title: "The Future of Web Development",
-                  excerpt: "Exploring how AI and automation are reshaping the way we build for the web.",
-                  date: "Dec 2024",
-                  readTime: "5 min",
-                },
-                {
-                  title: "Design Systems at Scale",
-                  excerpt: "Lessons learned from building and maintaining design systems across multiple products.",
-                  date: "Nov 2024",
-                  readTime: "8 min",
-                },
-                {
-                  title: "Performance-First Development",
-                  excerpt: "Why performance should be a first-class citizen in your development workflow.",
-                  date: "Oct 2024",
-                  readTime: "6 min",
-                },
-                {
-                  title: "The Art of Code Review",
-                  excerpt: "Building better software through thoughtful and constructive code reviews.",
-                  date: "Sep 2024",
-                  readTime: "4 min",
-                },
-              ].map((post, index) => (
-                <Link
-                  key={index}
-                  href={`/blog/${titleToSlug(post.title)}`}
-                  className="block"
+              {OPEN_SOURCE.map((repo) => (
+                <article
+                  key={repo.name}
+                  className="group p-6 sm:p-8 border border-border rounded-lg hover:border-muted-foreground/50 transition-all duration-500 hover:shadow-lg flex flex-col justify-between gap-6"
                 >
-                  <article className="group p-6 sm:p-8 border border-border rounded-lg hover:border-muted-foreground/50 transition-all duration-500 hover:shadow-lg cursor-pointer">
-                    <div className="space-y-4">
-                      <div className="flex items-center justify-between text-xs text-muted-foreground font-mono">
-                        <span>{post.date}</span>
-                        <span>{post.readTime}</span>
-                      </div>
-
-                      <h3 className="text-lg sm:text-xl font-medium group-hover:text-muted-foreground transition-colors duration-300">
-                        {post.title}
-                      </h3>
-
-                      <p className="text-muted-foreground leading-relaxed">{post.excerpt}</p>
-
-                      <div className="flex items-center gap-2 text-sm text-muted-foreground group-hover:text-foreground transition-colors duration-300">
-                        <span>Read more</span>
-                        <svg
-                          className="w-4 h-4 transform group-hover:translate-x-1 transition-transform duration-300"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M17 8l4 4m0 0l-4 4m4-4H3"
-                          />
-                        </svg>
-                      </div>
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground font-mono">
+                      <span>{repo.meta}</span>
+                      <span>{repo.stack}</span>
                     </div>
-                  </article>
-                </Link>
+
+                    <h3 className="text-lg sm:text-xl font-medium">
+                      <a
+                        href={repo.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:text-muted-foreground transition-colors duration-300"
+                      >
+                        {repo.name}
+                      </a>
+                    </h3>
+
+                    <p className="text-muted-foreground leading-relaxed">{repo.description}</p>
+                  </div>
+
+                  <div className="flex items-center gap-5 text-sm text-muted-foreground">
+                    <a
+                      href={repo.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 hover:text-foreground transition-colors duration-300"
+                    >
+                      <span>View repository</span>
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                    {repo.secondaryUrl && repo.secondaryLabel && (
+                      <a
+                        href={repo.secondaryUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 hover:text-foreground transition-colors duration-300"
+                      >
+                        <span>{repo.secondaryLabel}</span>
+                        <span aria-hidden="true">↗</span>
+                      </a>
+                    )}
+                  </div>
+                </article>
               ))}
             </div>
           </div>
         </section>
 
-	        <section
-	          id="connect"
-	          ref={(el) => {
-	            sectionsRef.current[3] = el
-	          }}
-	          className="py-20 sm:py-32 opacity-0"
-	        >
+        <section
+          id="connect"
+          ref={(el) => {
+            sectionsRef.current[3] = el
+          }}
+          className="py-20 sm:py-32 opacity-0"
+        >
           <div className="grid lg:grid-cols-2 gap-12 sm:gap-16">
             <div className="space-y-6 sm:space-y-8">
-	              <h2 className="text-3xl sm:text-4xl font-light">Let&apos;s Connect</h2>
+              <h2 className="text-3xl sm:text-4xl font-light">Let&apos;s Connect</h2>
 
               <div className="space-y-6">
                 <p className="text-lg sm:text-xl text-muted-foreground leading-relaxed">
-                  Always interested in new opportunities, collaborations, and conversations about technology and design.
+                  Always happy to talk about AI agent engineering, developer tooling, CLI/MCP-first architecture, and
+                  remote product engineering roles.
                 </p>
 
                 <div className="space-y-4">
@@ -323,14 +388,12 @@ export default function Home() {
               <div className="text-sm text-muted-foreground font-mono">ELSEWHERE</div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {[
-                  { name: "GitHub", handle: "@JorgeMenaDev", url: "https://github.com/JorgeMenaDev" },
-                  { name: "X (Twitter)", handle: "@JorgeMenaDev", url: "https://x.com/JorgeMenaDev" },
-                  { name: "LinkedIn", handle: "jorgemenadev", url: "https://www.linkedin.com/in/jorgemenadev/" },
-                ].map((social) => (
-                  <Link
+                {SOCIALS.map((social) => (
+                  <a
                     key={social.name}
                     href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="group p-4 border border-border rounded-lg hover:border-muted-foreground/50 transition-all duration-300 hover:shadow-sm"
                   >
                     <div className="space-y-2">
@@ -339,7 +402,7 @@ export default function Home() {
                       </div>
                       <div className="text-sm text-muted-foreground">{social.handle}</div>
                     </div>
-                  </Link>
+                  </a>
                 ))}
               </div>
             </div>
@@ -349,7 +412,7 @@ export default function Home() {
         <footer className="py-12 sm:py-16 border-t border-border">
           <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 sm:gap-8">
             <div className="space-y-2">
-              <div className="text-sm text-muted-foreground">© 2025 Jorge Mena. All rights reserved.</div>
+              <div className="text-sm text-muted-foreground">© 2026 Jorge Mena. All rights reserved.</div>
             </div>
 
             <div className="flex items-center gap-4">
@@ -385,7 +448,7 @@ export default function Home() {
         </footer>
       </main>
 
-      <div className="fixed bottom-0 left-0 right-0 h-24 bg-linear-to-t from-background via-background/80 to-transparent pointer-events-none"></div>
+      <div className="fixed bottom-0 left-0 right-0 h-24 bg-linear-to-t from-background via-background/80 to-transparent pointer-events-none" />
     </div>
   )
 }
